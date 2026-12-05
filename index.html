@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RavanChat — Talk to Strangers, Live Video Chat</title>
+<meta name="description" content="RavanChat: random 1-on-1 live video chat with strangers. No account, no recording. 18+ only.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">👹 <span>Ravan</span>Chat</div>
+  <div class="online"><span class="dot"></span><span id="onlineCount">–</span> online</div>
+</header>
+
+<!-- ============ LANDING ============ -->
+<main id="landing" class="landing">
+  <section class="hero">
+    <h1>Talk to <span class="accent">strangers.</span><br>Live. Random. Free.</h1>
+    <p class="sub">One click. One stranger. One live video chat. No account, no history, no recording.</p>
+
+    <div class="start-card">
+      <label class="interest-label" for="interests">Interests <span class="muted">(optional — match with people who share them)</span></label>
+      <input id="interests" type="text" placeholder="e.g. music, cricket, gaming" maxlength="120" autocomplete="off">
+
+      <label class="check">
+        <input id="ageCheck" type="checkbox">
+        <span>I am 18 years or older, and I agree to the rules: be respectful, no nudity, no harassment. Breaking the rules gets you reported and blocked.</span>
+      </label>
+
+      <button id="startBtn" class="btn-primary" disabled>🎥 Start Video Chat</button>
+      <button id="textOnlyBtn" class="btn-ghost" disabled>💬 Text Only (no camera)</button>
+      <p id="startError" class="error" hidden></p>
+      <p id="wsNotice" class="muted small" hidden>⚠️ Signaling server is not configured yet. The site owner needs to set <code>WS_URL</code> in <code>config.js</code> (see README).</p>
+    </div>
+
+    <div class="steps">
+      <div class="step"><b>1</b><span>Click Start</span></div>
+      <div class="step"><b>2</b><span>Get matched with a random stranger</span></div>
+      <div class="step"><b>3</b><span>Chat on video — Next anytime</span></div>
+    </div>
+  </section>
+
+  <section class="safety">
+    <h2>Stay safe</h2>
+    <ul>
+      <li>🔞 <b>18+ only.</b> This is an adults-only chat.</li>
+      <li>🚫 <b>Never share</b> your real name, address, phone number, passwords or payment details with a stranger.</li>
+      <li>🚩 <b>Report</b> anyone who misbehaves — one tap disconnects them and blocks them for you.</li>
+      <li>🎥 <b>Video is peer-to-peer.</b> Your video goes directly to the other person, not through our servers. Chats are not recorded by us.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ CHAT ============ -->
+<main id="chat" class="chat" hidden>
+  <section class="video-area">
+    <div class="remote-wrap">
+      <video id="remoteVideo" autoplay playsinline></video>
+      <div id="remotePlaceholder" class="video-placeholder">
+        <div class="spinner"></div>
+        <p id="statusText">Searching for a stranger…</p>
+      </div>
+      <div class="remote-tag">Stranger</div>
+      <div class="video-controls">
+        <button id="muteBtn" title="Mute / unmute mic">🎙️</button>
+        <button id="camBtn" title="Camera on / off">📷</button>
+      </div>
+    </div>
+    <div class="local-wrap">
+      <video id="localVideo" autoplay playsinline muted></video>
+      <div class="local-tag">You</div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="chatLog" class="chat-log">
+      <p class="sys">Say hi! Be respectful. Type a message below.</p>
+    </div>
+    <div class="chat-input-row">
+      <input id="chatInput" type="text" placeholder="Type a message…" maxlength="500" autocomplete="off">
+      <button id="sendBtn" class="btn-primary">Send</button>
+    </div>
+    <div class="action-row">
+      <button id="nextBtn" class="btn-primary">⏭️ Next</button>
+      <button id="stopBtn" class="btn-danger">⏹️ Stop</button>
+      <button id="reportBtn" class="btn-warn">🚩 Report</button>
+    </div>
+    <p class="muted small">Next = new random stranger. Report = disconnect + block this person. Video is peer-to-peer and not recorded.</p>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p>RavanChat — random video chat with strangers. 18+ only. Be kind. <span class="muted">v1.0</span></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
