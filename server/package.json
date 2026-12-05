@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"RavanChat signaling server — random 1-on-1 matching over plain WebSocket","engines":{"node":">=18"},"main":"server.js","name":"ravanchat-signaling","scripts":{"start":"node server.js","test":"node test/test-client.js"},"version":"1.0.0"}
