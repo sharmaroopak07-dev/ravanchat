@@ -7,4 +7,4 @@ bindings = [{ name = "MATCHER", class_name = "Matcher" }]
 
 [[migrations]]
 tag = "v1"
-new_classes = ["Matcher"]
+new_sqlite_classes = ["Matcher"]
